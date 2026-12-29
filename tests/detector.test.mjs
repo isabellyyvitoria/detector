@@ -119,7 +119,7 @@ check("Não sei é neutro e ausência não vira prova", () => {
   const answers = Object.fromEntries(api.questions.map((q) => [q.id, "unknown"]));
   assert.equal(api.checklistContributions(answers).length, 0);
   const guidance = api.guidanceFor(0, answers, []);
-  assert.ok(guidance.some((item) => item.text.includes("não prova fraude")));
+  assert.ok(guidance.some((item) => item.text.includes("não comprova fraude")));
 });
 
 check("pagamento, recarga e documento cedo têm peso alto", () => {
@@ -244,6 +244,21 @@ check("layout móvel sem largura fixa estourando a tela", () => {
   assert.ok(css.includes("overflow-wrap: anywhere"));
   const fixedWidths = [...css.matchAll(/(?:^|[;{]\s*)width:\s*(\d+)px/g)].map((m) => Number(m[1]));
   assert.ok(fixedWidths.every((width) => width <= 360), `larguras fixas: ${fixedWidths.join(", ")}`);
+});
+
+check("índice heurístico e limite salarial são explicados sem acusação", () => {
+  assert.ok(html.includes("índice de 0 a 100 é heurístico"));
+  assert.ok(html.includes("sem representar uma probabilidade estatística de fraude"));
+  assert.ok(readme.includes("não é uma probabilidade estatística de fraude"));
+  assert.ok(readme.includes("R$ 4.500"));
+  assert.ok(readme.includes("não é uma referência universal de salário"));
+  const result = api.analyze("Salário de R$ 4.500, sem experiência, para atendimento remoto.");
+  const salarySignal = result.signals.find((item) => item.title === "Salário alto demais para a exigência");
+  assert.ok(salarySignal.explain.includes("limite heurístico"));
+  assert.ok(salarySignal.explain.includes("não uma referência universal de salário"));
+  assert.ok(!`${html}\n${js}\n${readme}`.includes("empresa séria publica"));
+  assert.ok(html.includes("Nem toda empresa divulga vagas nesses canais"));
+  assert.ok(html.includes("não encontrar o anúncio neles não comprova fraude"));
 });
 
 check("README completo e sem menções proibidas", () => {

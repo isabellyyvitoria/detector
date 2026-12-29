@@ -45,7 +45,7 @@
       weight: 45,
       level: "bad",
       title: "Pede dinheiro do candidato",
-      explain: "Taxa, depósito, PIX ou pagamento para começar a trabalhar é o sinal mais grave de todos. Empresa legítima nunca cobra do candidato, em nenhuma etapa do processo.",
+      explain: "Taxa, depósito, PIX ou pagamento para começar a trabalhar é um sinal grave e pede interrupção até confirmar a oportunidade diretamente com a empresa por um canal oficial encontrado por você.",
       pattern: /(taxa|deposito|pix|transferencia|pagamento|pague|pagar|boleto)[^.\n]{0,60}(cadastro|inscricao|kit|material|treinamento|exame|uniforme|comecar|iniciar|garantir|reservar|vaga)|pague (a|o|uma|um|apenas)|taxa de (cadastro|inscricao|matricula)|investimento inicial|valor de r\$ ?\d+[^.\n]{0,40}(comecar|iniciar|kit|material)|(?:deposite|deposito de|faca um deposito|sinal de|transferencia de|pix de) ?r\$ ?\d|(?:custo|valor|exame admissional)[^.\n]{0,40}por conta do candidato|exame admissional[^.\n]{0,40}(pago|pix|pagamento)|taxa de r\$ ?\d|taxa[^.\n]{0,30}\b(pix|boleto)\b/
     },
     {
@@ -85,7 +85,7 @@
       weight: 25,
       level: "bad",
       title: "Contratação sem processo seletivo",
-      explain: "Contratação imediata, sem entrevista e sem análise de currículo, não existe em empresa séria. A pressa serve para você não ter tempo de conferir nada.",
+      explain: "Promessa de contratação imediata, sem entrevista e sem análise de currículo, reduz o tempo para conferir empresa, contato e condições. Pause e confirme a oportunidade por um canal oficial antes de avançar; esse sinal isolado não comprova fraude.",
       pattern: /contratacao imediata|sem entrevista|comeca(r)? (hoje|amanha|imediatamente)|vaga garantida|aprovado sem|sem processo seletivo|sem analise de curriculo|selecionad[oa] sem|contratad[oa] sem|inicio imediato[^.\n]{0,30}sem/
     },
     {
@@ -125,7 +125,7 @@
       weight: 10,
       level: "mid",
       title: "E-mail de contato genérico",
-      explain: "Gmail, Hotmail ou Outlook como contato oficial de recrutamento enfraquece a credibilidade. Empresa com estrutura usa o próprio domínio.",
+      explain: "Gmail, Hotmail ou Outlook como contato de recrutamento pede uma confirmação adicional da identidade de quem recruta. Empresas pequenas podem usar e-mail genérico; isso, sozinho, não comprova fraude.",
       pattern: /[a-z0-9._%+-]+@(gmail|hotmail|outlook|yahoo|bol|uol)\.(com|com\.br)/
     },
     {
@@ -149,7 +149,7 @@
       weight: 0, /* calculado à parte, combinando salário e exigência */
       level: "bad",
       title: "Salário alto demais para a exigência",
-      explain: "Salário bem acima do mercado para uma função sem experiência é isca. Compare com anúncios reais da mesma função na sua região antes de responder.",
+      explain: "A combinação de salário e pouca exigência merece conferência. O valor de R$ 4.500 usado nesta regra é apenas um limite heurístico para chamar atenção, não uma referência universal de salário: compare função, jornada, região e anúncios reais antes de responder.",
       pattern: null
     }
   ];
@@ -285,7 +285,7 @@
       text: "Pediram pagamento de taxa, kit, curso, exame, material ou qualquer valor para continuar?",
       hint: "Vale PIX, boleto, transferência ou compra obrigatória em qualquer etapa.",
       titleYes: "Pagamento solicitado ao candidato", titleNo: "Nenhum pagamento solicitado",
-      explainYes: "Empresa legítima não cobra do candidato para participar do processo ou começar a trabalhar.",
+      explainYes: "Pedido de pagamento para participar do processo ou começar a trabalhar pede interrupção e confirmação direta com a empresa por um canal oficial encontrado por você.",
       explainNo: "Não foi informado pedido de pagamento ao candidato.",
       yes: 45, no: 0
     },
@@ -344,7 +344,7 @@
       add("Proteja documentos e dados", "Não envie foto de documento, dados bancários, senha ou código antes de entrevista, proposta formal e contrato verificável.");
     }
     if (answers["q-empresa-confirmada"] !== "yes" || answers["q-vaga-oficial"] !== "yes") {
-      add("Confirme empresa e oportunidade", "Procure CNPJ, endereço, página de carreiras e a mesma vaga fora da conversa. Ausência de informação não prova fraude, mas deve ser esclarecida antes de avançar.");
+      add("Confirme empresa e oportunidade", "Procure CNPJ, endereço e, quando houver, página de carreiras ou a mesma vaga fora da conversa. Nem toda empresa divulga oportunidades na própria página, e a ausência do anúncio não comprova fraude; ainda assim, esclareça a identidade da empresa e da vaga antes de avançar.");
     }
     if (answers["q-contato-identificavel"] !== "yes" || answers["q-so-mensagem"] === "yes") {
       add("Identifique quem recruta", "Peça nome, cargo e e-mail corporativo e confirme essas informações no site ou perfil oficial da empresa.");
@@ -483,7 +483,7 @@
     if (letters.length > 120 && upper.length / letters.length > 0.45) {
       signals.push({
         title: "Texto quase todo em caixa alta",
-        explain: "Anúncio profissional não grita. Caixa alta em excesso costuma acompanhar mensagem copiada e disparada em massa, que merece conferência adicional.",
+        explain: "Caixa alta em excesso pode acompanhar mensagem copiada e disparada em massa. É um ponto para conferir com mais cuidado, não uma prova isolada de fraude.",
         level: "mid",
         weight: 8,
         snippet: Math.round((upper.length / letters.length) * 100) + "% do texto em letras maiúsculas"
@@ -767,7 +767,7 @@
     var positiveItems = state.positives.concat(contributions.filter(function (item) { return item.points < 0; }));
     var lines = [
       "Detector de vaga suspeita",
-      "Nível de atenção: " + verdict.stamp.toLowerCase() + " (" + score + "/100)",
+      "Nível de atenção: " + verdict.stamp.toLowerCase() + " (índice heurístico " + score + "/100; não é probabilidade estatística de fraude)",
       "",
       "Este resultado organiza sinais de alerta e não declara, sozinho, que a vaga é golpe. Ausência de informação e uma característica isolada não provam fraude.",
       ""
