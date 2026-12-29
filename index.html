@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Detector de vaga suspeita</title>
+    <meta name="description" content="Confira empresa, contato, descrição, processo seletivo e pedidos de pagamento para reconhecer sinais de alerta em uma vaga, sem conclusões precipitadas." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">?</span>
+        <span class="brand-copy">
+          <span class="name">Detector de vaga suspeita</span>
+          <span class="tag">Projeto independente vinculado ao ecossistema do <a href="https://tiabcvagas.com.br" target="_blank" rel="noopener">TIABC Vagas</a></span>
+        </span>
+      </div>
+
+      <h1>Essa vaga merece <span class="mark">mais conferência</span>?</h1>
+      <p class="intro">
+        Responda ao checklist e, se tiver, cole o anúncio ou a mensagem recebida. A ferramenta
+        organiza os <strong>sinais de alerta</strong>, explica o que pesou no resultado e indica
+        o que conferir antes de enviar documento, dado pessoal ou dinheiro.
+      </p>
+      <p class="intro-soft">
+        O resultado é um nível de atenção — baixo, moderado ou elevado — e não uma declaração
+        de que a vaga é golpe. Ausência de informação e uma característica isolada, sozinhas,
+        não provam fraude.
+      </p>
+
+      <section class="panel" aria-labelledby="panel-title">
+        <div class="panel-head">
+          <span id="panel-title">Checklist da vaga</span>
+          <span>empresa · contato · descrição · processo · pagamentos</span>
+        </div>
+        <div class="panel-body">
+          <p class="field-hint checklist-intro">
+            Marque <strong>Sim</strong>, <strong>Não</strong> ou <strong>Não sei</strong>. “Não sei”
+            não aumenta o risco: apenas mostra o que ainda vale conferir.
+          </p>
+          <div id="checklist"></div>
+
+          <label class="field-label text-label" for="job-text">Texto da vaga ou da mensagem recebida <span>(opcional)</span></label>
+          <p class="field-hint">Cole o anúncio completo, a conversa ou o e-mail para procurar sinais também na redação. Você pode analisar só pelo checklist.</p>
+          <textarea id="job-text" placeholder="Exemplo: &quot;Vaga urgente! Ganhe R$ 4.500 trabalhando de casa, sem experiência. Chama no WhatsApp e pague a taxa do kit para começar hoje...&quot;"></textarea>
+          <div class="actions">
+            <button type="button" class="btn-primary" id="analyze-btn">Analisar vaga</button>
+            <button type="button" class="btn-ghost" id="clear-btn">Limpar</button>
+          </div>
+          <p class="error" id="error-msg" role="alert">Responda pelo menos um item do checklist ou cole o texto da vaga para analisar.</p>
+
+          <p class="examples-label">Sem um anúncio em mãos? Teste com um exemplo</p>
+          <div class="actions actions-tight">
+            <button type="button" class="btn-ghost" id="example-fake">Exemplo de golpe</button>
+            <button type="button" class="btn-ghost" id="example-real">Exemplo de vaga comum</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="result" id="result" aria-live="polite">
+        <div class="ficha">
+          <div class="ficha-top">
+            <div>
+              <div class="score-block">
+                <span class="score-num" id="score-num">0</span>
+                <span class="score-of">/ 100</span>
+              </div>
+              <div class="score-label">Índice de risco</div>
+            </div>
+            <div class="stamp" id="stamp">—</div>
+          </div>
+          <div class="meter" aria-hidden="true"><div class="meter-fill" id="meter-fill"></div></div>
+          <div class="meter-scale"><span>0 · baixo</span><span>25 · moderado</span><span>55 · elevado</span><span>100</span></div>
+          <p class="verdict-text" id="verdict-text"></p>
+        </div>
+
+        <h2>Por que este nível de atenção?</h2>
+        <p class="section-soft" id="signals-intro"></p>
+        <div id="signals-list"></div>
+
+        <div id="positives-block">
+          <h2>Pontos que pesam a favor</h2>
+          <p class="section-soft">Informações verificáveis reduzem o índice, mas não anulam um sinal grave. Não encontrar uma informação, por si só, não prova fraude.</p>
+          <div id="positives-list"></div>
+        </div>
+
+        <h2>Orientações práticas</h2>
+        <p class="section-soft">Próximos passos a partir das suas respostas e dos sinais encontrados.</p>
+        <ul class="guidance" id="guidance-list"></ul>
+
+        <div class="actions actions-copy">
+          <button type="button" class="btn-primary" id="share-btn">Compartilhar resumo</button>
+          <button type="button" class="btn-ghost" id="copy-btn">Copiar resumo</button>
+          <span id="copy-feedback" class="copy-feedback" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <h2>Antes de se candidatar, confira</h2>
+      <p class="section-soft">Quatro conferências rápidas que resolvem a maioria dos casos, mesmo sem ferramenta nenhuma.</p>
+      <ol class="steps">
+        <li>
+          <div>
+            <h3>Procure a vaga no site oficial da empresa</h3>
+            <p>Empresa séria publica a vaga na própria página de carreiras ou em um portal conhecido. Se ela só aparece em uma mensagem, confirme a empresa por outro canal antes de continuar.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Confira o CNPJ e o domínio do e-mail</h3>
+            <p>Pesquise o CNPJ da empresa e veja se o e-mail de contato usa o domínio oficial dela. E-mail genérico ou número pessoal não prova fraude, mas pede uma confirmação adicional da identidade de quem recruta.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Nunca pague para trabalhar</h3>
+            <p>Taxa de cadastro, kit de boas-vindas, curso obrigatório pago, exame admissional por PIX: empresa de verdade não cobra do candidato em nenhuma etapa.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Documento só depois do processo formal</h3>
+            <p>Foto de RG, CPF, dados bancários e senha só fazem sentido depois de entrevista, proposta formal e contrato. Antes disso, é material para golpe em seu nome.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="golden">
+        <p>Vaga legítima não cobra do candidato.</p>
+        <small>Se pedirem taxa, kit, curso, exame ou qualquer pagamento para continuar, interrompa e confirme a oportunidade pelos canais oficiais da empresa antes de responder.</small>
+      </div>
+
+      <footer>
+        <div class="signature">
+          <strong>Isabelly Santos</strong>
+          <span>Técnica em Redes de Computadores e fundadora do TIABC Vagas</span>
+        </div>
+        <nav class="footer-links" aria-label="Perfis">
+          <a href="https://www.linkedin.com/in/isabellysvantos/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/isabellyyvitoria" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

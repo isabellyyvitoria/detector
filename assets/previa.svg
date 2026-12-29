@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Detector de vaga suspeita</title>
+  <desc id="desc">Faixa de apresentação do projeto, sem respostas ou resultado de análise.</desc>
+  <rect width="1200" height="630" fill="#f7f5ef"/>
+  <rect x="0" y="0" width="1200" height="18" fill="#075e54"/>
+  <circle cx="150" cy="150" r="58" fill="#075e54"/>
+  <text x="150" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="64" font-weight="700" fill="#ffffff">?</text>
+  <path d="M188 194 L252 258" stroke="#b7791f" stroke-width="22" stroke-linecap="round"/>
+  <text x="250" y="142" font-family="Arial, sans-serif" font-size="58" font-weight="700" fill="#17251f">Detector de vaga suspeita</text>
+  <text x="252" y="194" font-family="Arial, sans-serif" font-size="29" fill="#52615a">Checklist de conferência para quem procura uma oportunidade</text>
+  <g font-family="Arial, sans-serif" font-size="27" font-weight="700">
+    <rect x="90" y="300" width="190" height="64" rx="32" fill="#e4efeb"/><text x="185" y="341" text-anchor="middle" fill="#075e54">Empresa</text>
+    <rect x="305" y="300" width="190" height="64" rx="32" fill="#e4efeb"/><text x="400" y="341" text-anchor="middle" fill="#075e54">Contato</text>
+    <rect x="520" y="300" width="250" height="64" rx="32" fill="#e4efeb"/><text x="645" y="341" text-anchor="middle" fill="#075e54">Descrição da vaga</text>
+    <rect x="795" y="300" width="315" height="64" rx="32" fill="#e4efeb"/><text x="952" y="341" text-anchor="middle" fill="#075e54">Processo seletivo</text>
+    <rect x="90" y="390" width="220" height="64" rx="32" fill="#f3e7cf"/><text x="200" y="431" text-anchor="middle" fill="#7a5410">Pagamentos</text>
+  </g>
+  <text x="90" y="535" font-family="Arial, sans-serif" font-size="30" fill="#17251f">Risco baixo, moderado ou elevado — sem conclusão precipitada.</text>
+  <text x="90" y="580" font-family="Arial, sans-serif" font-size="24" fill="#52615a">Projeto independente vinculado ao ecossistema do TIABC Vagas</text>
+</svg>
