@@ -69,7 +69,7 @@
       weight: 25,
       level: "bad",
       title: "Pede foto de documento logo no início",
-      explain: "Foto de RG, CPF ou CNH antes de entrevista e proposta formal é material para falsificação e abertura de contas. Documento se entrega na admissão, com contrato.",
+      explain: "Solicitações antecipadas de documentos podem aumentar a exposição ao uso indevido de dados pessoais. Antes de enviar, confirme a identidade da empresa, a finalidade da solicitação e a etapa do processo seletivo.",
       pattern: /(foto|imagem|copia|escaneie|envie|enviar|mande|mandar|informe|informar|passe|forneca)[^.\n]{0,40}\b(rg|cpf|cnh|documento|identidade)\b|documento com foto[^.\n]{0,30}(envie|mande|whatsapp)/
     },
     {
