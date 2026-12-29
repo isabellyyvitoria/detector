@@ -14,6 +14,10 @@ A pessoa responde a um checklist e pode colar o texto do anúncio ou da mensagem
 
 </div>
 
+## Demonstração
+
+**[▶ Acessar o Detector de vaga suspeita](https://isabellyyvitoria.github.io/detector/)**
+
 ---
 
 ## 01. Visão geral
@@ -26,7 +30,7 @@ A pessoa responde a um checklist e pode colar o texto do anúncio ou da mensagem
 | Finalidade | Ajudar a reconhecer e conferir sinais de alerta em vagas |
 | Formato | Aplicação web responsiva |
 | Desenvolvedora | Isabelly Santos |
-| Status | Pronto para aprovação, ainda não publicado |
+| Status | Publicado |
 
 ## 02. Problema identificado
 
@@ -210,7 +214,7 @@ Técnica em Redes de Computadores e fundadora do TIABC Vagas, com interesse em i
 
 ## 13. Acesso ao projeto
 
-Os links públicos da aplicação e do repositório serão incluídos após aprovação e publicação.
+Repositório no GitHub: https://github.com/isabellyyvitoria/detector
 
 ---
 
