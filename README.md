@@ -1,227 +1,159 @@
-# Detector de vaga suspeita
+# Detector de Vagas Suspeitas
 
-Ferramenta interativa para conferir uma oportunidade de trabalho antes de enviar documento, dado pessoal ou dinheiro.
+Ferramenta interativa de análise de oportunidades profissionais, desenvolvida para ajudar candidatos a reconhecer sinais de alerta antes de compartilhar documentos, dados pessoais ou realizar pagamentos.
 
-O **Detector de vaga suspeita** é um projeto independente vinculado ao ecossistema do [TIABC Vagas](https://tiabcvagas.com.br), com identidade própria. Ele foi pensado principalmente para estudantes, iniciantes e pessoas em busca da primeira oportunidade, que muitas vezes recebem anúncios por mensagem, rede social ou grupo e ainda não têm referência para avaliar o que faz parte de um processo seletivo legítimo.
-
-A pessoa responde a um checklist e pode colar o texto do anúncio ou da mensagem recebida. A ferramenta organiza sinais de alerta, pontos que pesam a favor, informações ainda não confirmadas e orientações práticas, apresentando um nível de atenção **baixo, moderado ou elevado**.
-
-> O resultado não declara que uma vaga é golpe. Ausência de informação e uma característica isolada, sozinhas, não provam fraude.
-
-<div align="center">
-
-<img src="assets/previa.svg" alt="Faixa de apresentação do Detector de vaga suspeita" width="760" />
-
-</div>
+O Detector de Vagas Suspeitas é um projeto independente vinculado ao ecossistema do TIABC Vagas, com identidade própria e foco em prevenção de fraudes durante processos seletivos.
 
 ## Demonstração
 
-**[▶ Acessar o Detector de vaga suspeita](https://isabellyyvitoria.github.io/detector/)**
+**[▶ Acessar o Detector de Vagas Suspeitas](https://isabellyyvitoria.github.io/detector/)**
 
----
+## 01. Sobre o projeto
 
-## 01. Visão geral
+A procura pelo primeiro emprego pode envolver anúncios recebidos por redes sociais, aplicativos de mensagem e outros canais. Nem sempre é fácil identificar quando uma oportunidade apresenta características que merecem atenção.
 
-| Informações | Detalhes |
+O projeto surgiu com a proposta de transformar essa conferência em um processo guiado, acessível e compreensível, especialmente para estudantes, iniciantes e pessoas em busca da primeira oportunidade profissional.
+
+A ferramenta analisa informações fornecidas pelo usuário e apresenta fatores que merecem atenção, pontos positivos e informações que ainda precisam ser verificadas.
+
+## 02. Funcionalidades
+
+* **Checklist interativo:** avaliação dividida em cinco áreas: empresa, contato, descrição da vaga, processo seletivo e pagamentos.
+* **Análise de texto:** leitura de anúncios, mensagens e e-mails para identificar padrões associados a possíveis fraudes.
+* **Índice de atenção:** classificação de 0 a 100, com níveis baixo, moderado e elevado.
+* **Identificação de sinais:** apresentação dos fatores encontrados e dos respectivos motivos.
+* **Pontos positivos:** reconhecimento de informações que contribuem para uma avaliação mais favorável.
+* **Informações pendentes:** identificação de questões que ainda precisam ser verificadas.
+* **Orientações práticas:** recomendações de segurança conforme o resultado da análise.
+* **Compartilhamento:** geração de um resumo que pode ser copiado ou compartilhado.
+* **Exemplos interativos:** demonstrações com um anúncio suspeito e uma vaga comum.
+
+## 03. Como funciona
+
+A ferramenta combina duas formas de avaliação:
+
+### 1. Checklist
+
+O usuário responde às perguntas com três opções:
+
+* Sim
+* Não
+* Não sei
+
+As perguntas estão organizadas em cinco categorias:
+
+| Categoria | Aspectos analisados |
 | --- | --- |
-| Projeto | Detector de vaga suspeita |
-| Categoria | Ferramenta interativa de conferência |
-| Segmento | Segurança da informação e empregabilidade |
-| Finalidade | Ajudar a reconhecer e conferir sinais de alerta em vagas |
-| Formato | Aplicação web responsiva |
-| Desenvolvedora | Isabelly Santos |
-| Status | Publicado |
+| Empresa | Identificação e confirmação da empresa |
+| Contato | Identidade de quem realiza o recrutamento |
+| Descrição | Clareza das atividades e condições da vaga |
+| Processo seletivo | Entrevistas, etapas e solicitações de informações |
+| Pagamentos | Taxas, compras obrigatórias e transferências |
 
-## 02. Problema identificado
+Respostas desconhecidas não aumentam o índice de risco. Elas são apresentadas como informações que ainda precisam ser conferidas.
 
-Anúncios falsos costumam imitar uma vaga comum, mas podem reunir marcas como pedido de pagamento, promessa de ganho alto para pouca exigência, pressão para decidir rápido, contato sem identificação verificável e solicitação de documento antes de qualquer proposta formal.
+### 2. Análise do anúncio
 
-Ao mesmo tempo, uma empresa pequena pode ter um anúncio simples, não aparecer imediatamente em uma busca ou usar canais informais sem que isso, isoladamente, confirme fraude. Também é possível que um anúncio bem escrito copie dados de uma empresa real.
+O usuário também pode inserir o texto de uma vaga, conversa ou e-mail.
 
-Por isso, a ferramenta não trabalha com uma resposta automática definitiva. Ela ajuda a pessoa a separar o que foi observado, o que pesa a favor, o que ainda falta confirmar e quais cuidados tomar antes de continuar.
+A ferramenta procura padrões relacionados a situações como:
 
-## 03. Objetivo do projeto
+* Solicitação de pagamentos para participar do processo seletivo.
+* Compra obrigatória de materiais ou equipamentos.
+* Pedidos antecipados de documentos e dados bancários.
+* Solicitação de senhas e códigos de verificação.
+* Promessas de ganhos desproporcionais às exigências.
+* Pressão para tomar decisões rapidamente.
+* Links e domínios que merecem verificação.
 
-Desenvolver uma conferência guiada, simples de usar pelo celular, que:
+Cada sinal identificado é acompanhado de uma explicação e, quando aplicável, do trecho correspondente do anúncio.
 
-* organize a avaliação em empresa, contato, descrição da vaga, processo seletivo e pagamentos;
-* identifique sinais de alerta no checklist e no texto do anúncio;
-* explique por que cada fator aumentou ou reduziu o nível de atenção;
-* trate “Não sei” como informação pendente, sem aumentar o risco;
-* apresente orientações práticas para confirmar a empresa e proteger dados pessoais;
-* gere um resumo compartilhável para ajudar outras pessoas que receberam a mesma oportunidade;
-* oriente interromper e confirmar qualquer pedido de pagamento antes de avançar.
+## 04. Classificação do resultado
 
-## 04. Como funciona
+A avaliação combina os fatores identificados no checklist e na análise do texto.
 
-### 1. Checklist interativo
-
-O checklist é dividido em cinco áreas:
-
-| Área | O que é conferido |
+| Índice | Nível de atenção |
 | --- | --- |
-| Empresa | Existência confirmada por CNPJ, endereço ou página oficial e presença da vaga em canal oficial |
-| Contato | Identificação de quem recruta, canal utilizado e links enviados |
-| Descrição da vaga | Atividades, requisitos, regime, local ou formato de trabalho e promessas de ganho |
-| Processo seletivo | Entrevista, etapas de seleção e momento em que documentos ou dados são pedidos |
-| Pagamentos | Taxa, kit, curso, exame, material, recarga de saldo ou depósito para liberar ganhos |
+| 0 a 24 | Baixo |
+| 25 a 54 | Moderado |
+| 55 a 100 | Elevado |
 
-Cada item pode ser respondido com **Sim**, **Não** ou **Não sei**. Respostas desconhecidas não somam pontos: elas aparecem como conferências ainda pendentes.
+O índice é heurístico: representa uma avaliação baseada em regras e pesos definidos no projeto. Não corresponde a uma probabilidade estatística de fraude.
 
-### 2. Leitura opcional do texto
+O resultado também considera informações positivas e questões ainda não confirmadas, evitando transformar a ausência de informações em prova de irregularidade.
 
-A pessoa também pode colar o anúncio, a conversa ou o e-mail recebido. A leitura procura padrões associados a fraudes de vaga, como:
+## 05. Conceitos aplicados
 
-* pedido de dinheiro, compra obrigatória ou recarga de saldo;
-* solicitação de senha, código, dados bancários ou foto de documento no início;
-* promessa de ganho fácil ou salário desproporcional para a exigência;
-* contratação sem entrevista ou análise de currículo;
-* urgência artificial e pressão para responder imediatamente;
-* contato restrito a aplicativo de mensagem;
-* link encurtado ou domínio desconhecido;
-* pedido para instalar aplicativo desconhecido;
-* e-mail de contato genérico;
-* excesso de caixa alta.
+### Segurança da Informação
 
-Cada sinal encontrado mostra o trecho correspondente e uma explicação em linguagem simples.
+* Prevenção de riscos digitais.
+* Proteção de dados pessoais.
+* Reconhecimento de padrões associados à engenharia social.
+* Verificação de identidade e confiabilidade de fontes.
 
-A leitura também reconhece pontos que pesam a favor, como CNPJ informado, e-mail com domínio próprio, regime de contratação claro, requisitos e atividades descritos e local de trabalho identificado. Esses pontos reduzem o índice, mas não anulam um sinal grave, porque dados reais também podem ser copiados em um anúncio falso.
+### Desenvolvimento
 
-### 3. Nível de atenção
+* Manipulação e normalização de textos.
+* Expressões regulares para identificação de padrões.
+* Aplicação de regras e pesos para composição de um índice.
+* Tratamento de exceções e situações específicas.
+* Manipulação do DOM e gerenciamento de interações.
+* Compartilhamento e cópia de informações com JavaScript.
 
-Os fatores do checklist e do texto compõem um índice heurístico de atenção de 0 a 100. Ele serve para organizar o cuidado recomendado a partir dos sinais informados e encontrados; não é uma probabilidade estatística de fraude nem uma medida de certeza sobre a vaga:
-
-| Índice | Leitura |
-| --- | --- |
-| 0 a 24 | Risco baixo |
-| 25 a 54 | Risco moderado |
-| 55 a 100 | Risco elevado |
-
-O resultado mostra quanto cada fator pesou. Pedido de pagamento, recarga para liberar ganhos e solicitação antecipada de documento ou dado sensível possuem peso elevado, mas a apresentação continua sendo um nível de atenção, não uma declaração definitiva sobre a vaga.
-
-Na leitura do texto, a combinação de salário a partir de R$ 4.500 com pouca exigência também recebe atenção. Para funções descritas como iniciantes, a regra usa ainda R$ 9.000 como segundo ponto de atenção. Os dois valores são somente referências contextuais aproximadas e heurísticas adotadas para destacar uma possível desproporção; eles não são limites universais de salário nem prova de fraude. A avaliação deve considerar função, experiência exigida, jornada, região, regime de contratação e anúncios reais comparáveis.
-
-### 4. Explicações e orientações práticas
-
-Depois da análise, a ferramenta apresenta:
-
-* fatores que aumentaram o nível de atenção;
-* pontos que pesam a favor;
-* informações marcadas como “Não sei” e que ainda vale conferir;
-* orientações para confirmar empresa, vaga e contato pelos canais oficiais;
-* cuidados com links, documentos, dados bancários, senhas e códigos;
-* recomendação de interromper pagamentos e guardar evidências.
-
-### 5. Resumo compartilhável
-
-O resultado pode ser compartilhado pelo recurso nativo do aparelho ou copiado como texto. O resumo reúne nível de atenção, fatores encontrados, pontos a favor, conferências pendentes e orientações práticas, sempre com o aviso de que ausência de informação e característica isolada não provam fraude.
-
-## 05. Conceitos abordados
-
-| Conceito | Como aparece no projeto |
-| --- | --- |
-| Engenharia social | Pressão, urgência e promessa boa demais usadas para apressar a decisão |
-| Verificação de fonte | Conferência da empresa e da vaga fora da conversa, pelos canais oficiais |
-| Identidade de contato | Nome, cargo, domínio de e-mail e perfil verificável de quem recruta |
-| Proteção de dados pessoais | Documento, dado bancário, senha e código somente em etapa formal e verificável |
-| Links e destino real | Cuidado com endereço encurtado, domínio desconhecido e formulário fora do site oficial |
-| Leitura crítica de anúncio | Comparação entre salário, exigência, atividades e condições oferecidas |
-| Avaliação de risco | Combinação ponderada de sinais, pontos a favor e informações pendentes |
-
-## 06. Desenvolvimento e implementação
-
-O projeto foi desenvolvido como aplicação web, com estrutura, apresentação e comportamento separados:
-
-* `index.html` — estrutura e conteúdo da página;
-* `style.css` — identidade visual, responsividade e estados de interação;
-* `script.js` — checklist, regras de leitura do texto, cálculo do índice, orientações e compartilhamento.
-
-A implementação inclui tratamento de exceções para reduzir falsos positivos. Por exemplo, um aviso legítimo de que a empresa não cobra taxa não deve ser tratado como pedido de pagamento; documento solicitado na admissão, depois de aprovação e contrato, é diferente de documento pedido no primeiro contato; e contratação imediata após entrevista e processo seletivo não equivale à promessa de aprovação sem nenhuma etapa.
-
-A interface foi pensada primeiro para o celular, com botões de toque confortável, categorias bem separadas, foco visível para navegação por teclado e adaptação para tema claro ou escuro conforme a preferência do aparelho.
-
-## 07. Tecnologias utilizadas
+## 06. Tecnologias utilizadas
 
 | Tecnologia | Aplicação |
 | --- | --- |
-| HTML5 | Estrutura e organização da aplicação |
-| CSS3 | Identidade visual, layout e responsividade |
-| JavaScript | Checklist, leitura de texto, cálculo de risco e interações |
+| HTML5 | Estrutura da aplicação |
+| CSS3 | Estilização, identidade visual e responsividade |
+| JavaScript | Regras de análise, checklist e interações |
 | Git | Controle de versão |
-| GitHub | Organização do código |
+| GitHub | Hospedagem e organização do código |
 
-## 08. Testes e validações
+## 07. Estrutura do projeto
 
-Foram preparados testes automatizados para conferir:
+| Arquivo | Responsabilidade |
+| --- | --- |
+| `index.html` | Estrutura e conteúdo da interface |
+| `style.css` | Estilização e adaptação visual |
+| `script.js` | Lógica de análise, classificação e interações |
+| `README.md` | Documentação do projeto |
 
-* classificação nos limites de risco baixo, moderado e elevado;
-* neutralidade das respostas “Não sei”;
-* peso de pagamento, recarga e documento pedido cedo demais;
-* vaga comum sem sinais graves;
-* anúncio com múltiplos sinais de alerta;
-* exceções de empresa que declara não cobrar taxa;
-* documento solicitado somente na admissão;
-* contratação imediata após entrevista;
-* orientações geradas para os principais cenários;
-* presença das cinco categorias do checklist;
-* estrutura separada em HTML, CSS e JavaScript;
-* ausência de rolagem horizontal nas larguras móveis previstas no layout.
+## 08. Responsabilidade e limitações
 
-Os testes ficam em `tests/detector.test.mjs` e podem ser executados com Node.js.
+O Detector não confirma se uma oportunidade é legítima ou fraudulenta.
 
-## 09. Aprendizados e conhecimentos aplicados
+A classificação representa um nível de atenção baseado nas informações fornecidas e nos padrões identificados. Um resultado baixo não garante segurança, assim como um resultado elevado não comprova que a vaga seja fraudulenta.
 
-### Segurança da informação
+Os fatores precisam ser analisados considerando o contexto da oportunidade, as características da empresa e as informações disponíveis.
 
-* Reconhecimento de padrões de fraude e engenharia social.
-* Verificação de identidade de empresa, contato e canal oficial.
-* Proteção de documento e dado pessoal durante um processo seletivo.
-* Avaliação de risco sem transformar ausência de informação em prova.
+A ferramenta não substitui a verificação independente da empresa, da vaga e dos canais de recrutamento.
 
-### Programação
+A recomendação é sempre conferir as informações antes de compartilhar documentos, fornecer dados pessoais ou realizar qualquer pagamento.
 
-* Leitura e comparação de texto com regras e expressões regulares.
-* Ponderação de sinais e composição de um índice de risco.
-* Tratamento de exceções e casos-limite.
-* Manipulação de interações e compartilhamento com JavaScript.
-* Organização de interface responsiva com HTML e CSS separados.
+## 09. Minha participação
 
-### Comunicação
+O projeto foi desenvolvido a partir da proposta de aproximar conceitos de Segurança da Informação de uma situação presente na busca por emprego.
 
-* Explicação de alertas em linguagem simples, sem assustar nem minimizar.
-* Transformação de uma conferência que depende de experiência em passos guiados.
-* Apresentação de incerteza de forma honesta, sem conclusão precipitada.
+Como fundadora do TIABC Vagas, identifiquei a importância de oferecer uma orientação adicional para pessoas que estão começando sua trajetória profissional.
 
-## 10. Limitações do projeto
+Minha participação envolveu a definição da proposta, organização das categorias do checklist, elaboração das regras de análise, ponderação dos sinais identificados, tratamento de exceções e desenvolvimento da experiência de utilização.
 
-O Detector organiza as informações fornecidas pela pessoa e os sinais presentes no texto. Ele não confirma, sozinho, se uma vaga é legítima ou fraudulenta. O índice de 0 a 100 é heurístico e não representa probabilidade estatística de fraude. Os valores de R$ 4.500 e R$ 9.000 usados na regra de salário e exigência também são heurísticos e contextuais aproximados, sem valor universal para todas as funções, jornadas, regimes de contratação e regiões.
+O resultado é uma ferramenta independente que conecta prevenção de riscos digitais e empregabilidade.
 
-Um anúncio bem escrito pode esconder uma fraude sem deixar sinais evidentes, e um anúncio simples pode acumular pontos de atenção sem ser fraudulento. Nem toda empresa divulga oportunidades na própria página, e não encontrar a vaga em um canal oficial não comprova fraude; ainda assim, confirmar empresa, vaga e contato por fontes independentes continua importante antes de enviar dados ou dinheiro.
-
-A ferramenta também não substitui denúncia ou atendimento bancário. Quem já enviou dinheiro ou documento deve procurar o banco e registrar um boletim de ocorrência.
-
-## 11. Minha participação
-
-Sou a fundadora do TIABC Vagas, projeto que reúne vagas de TI do ABC Paulista. Acompanhando quem procura a primeira oportunidade, percebi como uma conferência simples pode ajudar antes que a pessoa envie dados ou dinheiro para um contato não verificado.
-
-Neste projeto, defini as categorias do checklist, os sinais observados, o peso de cada fator, as exceções para não prejudicar anúncios legítimos, os textos de explicação e as orientações práticas. Também cuidei da identidade própria da ferramenta, da interface responsiva e dos cenários de teste.
-
-## 12. Sobre a desenvolvedora
+## 10. Sobre a desenvolvedora
 
 **Isabelly Santos**
 
-Técnica em Redes de Computadores e fundadora do TIABC Vagas, com interesse em infraestrutura, desenvolvimento de sistemas, Cloud Computing e Segurança da Informação.
+Técnica em Redes de Computadores e fundadora do TIABC Vagas, com interesse em Segurança da Informação, desenvolvimento de sistemas, infraestrutura e Cloud Computing.
 
-## 13. Acesso ao projeto
+## 11. Acesso ao projeto
 
-Repositório no GitHub: https://github.com/isabellyyvitoria/detector
+* **Demonstração:** https://isabellyyvitoria.github.io/detector/
+* **Repositório no GitHub:** https://github.com/isabellyyvitoria/detector
 
 ---
 
 Projeto independente desenvolvido por Isabelly Santos, vinculado ao ecossistema do TIABC Vagas.
 
-<div align="center">
-
-<a href="https://www.linkedin.com/in/isabellysvantos/" title="LinkedIn"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="LinkedIn" width="22" height="22"/></a>&nbsp;&nbsp;<a href="https://github.com/isabellyyvitoria" title="GitHub"><img src="https://cdn.simpleicons.org/github/8b949e" alt="GitHub" width="22" height="22"/></a>
-
-</div>
+[LinkedIn](https://www.linkedin.com/in/isabellysvantos/) · [GitHub](https://github.com/isabellyyvitoria)
