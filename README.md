@@ -95,7 +95,7 @@ Os fatores do checklist e do texto compõem um índice heurístico de atenção 
 
 O resultado mostra quanto cada fator pesou. Pedido de pagamento, recarga para liberar ganhos e solicitação antecipada de documento ou dado sensível possuem peso elevado, mas a apresentação continua sendo um nível de atenção, não uma declaração definitiva sobre a vaga.
 
-Na leitura do texto, a combinação de salário a partir de R$ 4.500 com pouca exigência também recebe atenção. Esse valor é somente um limite heurístico adotado pela regra para destacar uma possível desproporção; ele não é uma referência universal de salário. A avaliação deve considerar função, jornada, região, regime de contratação e anúncios reais comparáveis.
+Na leitura do texto, a combinação de salário a partir de R$ 4.500 com pouca exigência também recebe atenção. Para funções descritas como iniciantes, a regra usa ainda R$ 9.000 como segundo ponto de atenção. Os dois valores são somente referências contextuais aproximadas e heurísticas adotadas para destacar uma possível desproporção; eles não são limites universais de salário nem prova de fraude. A avaliação deve considerar função, experiência exigida, jornada, região, regime de contratação e anúncios reais comparáveis.
 
 ### 4. Explicações e orientações práticas
 
@@ -190,7 +190,7 @@ Os testes ficam em `tests/detector.test.mjs` e podem ser executados com Node.js.
 
 ## 10. Limitações do projeto
 
-O Detector organiza as informações fornecidas pela pessoa e os sinais presentes no texto. Ele não confirma, sozinho, se uma vaga é legítima ou fraudulenta. O índice de 0 a 100 é heurístico e não representa probabilidade estatística de fraude. O limite de R$ 4.500 usado na regra de salário e exigência também é heurístico, sem valor universal para todas as funções e regiões.
+O Detector organiza as informações fornecidas pela pessoa e os sinais presentes no texto. Ele não confirma, sozinho, se uma vaga é legítima ou fraudulenta. O índice de 0 a 100 é heurístico e não representa probabilidade estatística de fraude. Os valores de R$ 4.500 e R$ 9.000 usados na regra de salário e exigência também são heurísticos e contextuais aproximados, sem valor universal para todas as funções, jornadas, regimes de contratação e regiões.
 
 Um anúncio bem escrito pode esconder uma fraude sem deixar sinais evidentes, e um anúncio simples pode acumular pontos de atenção sem ser fraudulento. Nem toda empresa divulga oportunidades na própria página, e não encontrar a vaga em um canal oficial não comprova fraude; ainda assim, confirmar empresa, vaga e contato por fontes independentes continua importante antes de enviar dados ou dinheiro.
 

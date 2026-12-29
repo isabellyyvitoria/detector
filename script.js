@@ -149,7 +149,7 @@
       weight: 0, /* calculado à parte, combinando salário e exigência */
       level: "bad",
       title: "Salário alto demais para a exigência",
-      explain: "A combinação de salário e pouca exigência merece conferência. O valor de R$ 4.500 usado nesta regra é apenas um limite heurístico para chamar atenção, não uma referência universal de salário: compare função, jornada, região e anúncios reais antes de responder.",
+      explain: "A combinação de salário e pouca exigência merece conferência. Os valores de R$ 4.500 e R$ 9.000 usados nesta regra são apenas referências contextuais aproximadas e heurísticas para chamar atenção, não limites universais de salário: compare função, experiência, jornada, região, regime de contratação e anúncios reais comparáveis antes de responder.",
       pattern: null
     }
   ];
@@ -452,7 +452,9 @@
       }
     });
 
-    /* Salário alto + pouca exigência */
+    /* Salário alto + pouca exigência. R$ 4.500 e R$ 9.000 são apenas
+       referências contextuais aproximadas para destacar possível desproporção;
+       não são limites universais nem prova de fraude. */
     var salary = highestSalary(normalized);
     var lowRequirement = /(sem experiencia|nao precisa (de )?experiencia|nao exige experiencia|experiencia nao (e )?necessaria|sem exigencia|qualquer pessoa|apenas celular|so precisa de um celular|primeiro emprego)/.test(normalized);
     if (salary >= 4500 && lowRequirement) {
