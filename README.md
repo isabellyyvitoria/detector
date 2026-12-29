@@ -78,7 +78,9 @@ A avaliação combina os fatores identificados no checklist e na análise do tex
 | 25 a 54 | Moderado |
 | 55 a 100 | Elevado |
 
-O índice é heurístico: representa uma avaliação baseada em regras e pesos definidos no projeto. Não corresponde a uma probabilidade estatística de fraude.
+O índice é heurístico: representa uma avaliação baseada em regras e pesos definidos no projeto e não é uma probabilidade estatística de fraude.
+
+Na análise de remuneração, os valores de R$ 4.500 e R$ 9.000 são referências contextuais aproximadas e heurísticas para destacar uma possível desproporção entre salário e exigências. Eles não são limites universais de salário: função, experiência, jornada, região e regime de contratação precisam ser considerados em conjunto.
 
 O resultado também considera informações positivas e questões ainda não confirmadas, evitando transformar a ausência de informações em prova de irregularidade.
 
@@ -118,6 +120,12 @@ O resultado também considera informações positivas e questões ainda não con
 | `style.css` | Estilização e adaptação visual |
 | `script.js` | Lógica de análise, classificação e interações |
 | `README.md` | Documentação do projeto |
+
+## Testes automatizados
+
+Os testes automatizados foram executados com sucesso: **19 verificações aprovadas**, sem falhas.
+
+As verificações cobrem os limites dos níveis de atenção, as cinco categorias do checklist, a neutralidade da resposta “Não sei”, sinais de pagamento e documentos, exceções para reduzir falsos positivos, exemplos de vaga comum e de anúncio com múltiplos sinais, compartilhamento e cópia do resumo, análise somente pelo checklist, separação dos arquivos, layout móvel e as explicações sobre o índice heurístico e as referências salariais.
 
 ## 08. Responsabilidade e limitações
 

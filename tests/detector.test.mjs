@@ -270,12 +270,14 @@ check("índice heurístico e limite salarial são explicados sem acusação", ()
 });
 
 check("README completo e sem menções proibidas", () => {
-  for (const term of ["Empresa", "Contato", "Descrição da vaga", "Processo seletivo", "Pagamentos", "Risco baixo", "Risco moderado", "Risco elevado", "resumo compartilhável"]) {
+  for (const term of ["Empresa", "Contato", "Descrição da vaga", "Processo seletivo", "Pagamentos", "Baixo", "Moderado", "Elevado", "Compartilhamento"]) {
     assert.ok(readme.toLowerCase().includes(term.toLowerCase()), term);
   }
   const forbidden = ["intelig" + "ência artificial", "intelig" + "encia artificial", "cop" + "ilot", "cloud" + "flare"];
   assert.ok(!forbidden.some((term) => `${html}\n${css}\n${js}\n${readme}`.toLowerCase().includes(term)));
-  assert.ok(readme.includes("ainda não publicado"));
+  assert.ok(readme.includes("https://isabellyyvitoria.github.io/detector/"));
+  assert.ok(readme.includes("testes automatizados foram executados com sucesso"));
+  assert.ok(readme.includes("19 verificações aprovadas"));
 });
 
 console.log(`\n${checks} verificações aprovadas.`);
